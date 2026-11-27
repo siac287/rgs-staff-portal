@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'pk.rgs.staff'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'pk.rgs.staff'
+        minSdk 21
+        targetSdk 34
+        versionCode 2
+        versionName '1.1.0'
+    }
+
+    // Same signing key for every build (also on GitHub), so a new APK installs OVER the old app and keeps its saved data.
+    signingConfigs {
+        rgs {
+            storeFile file('rgs-staff.jks')
+            storePassword 'rgsstaff2026'
+            keyAlias 'rgs'
+            keyPassword 'rgsstaff2026'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.rgs
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.rgs
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.10.0'
+}
